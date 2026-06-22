@@ -55,22 +55,12 @@ export default function ContactPage() {
               <div>
                 <dt className="text-sm font-medium text-emerald-800/60">Sociala medier</dt>
                 <dd className="flex gap-4">
-                  <a
-                    href={business.facebookUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#2D6A4F] hover:underline"
-                  >
-                    Facebook
-                  </a>
-                  <a
-                    href={business.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#2D6A4F] hover:underline"
-                  >
-                    Instagram
-                  </a>
+                  {business.facebookUrl && (
+                    <a href={business.facebookUrl} target="_blank" rel="noopener noreferrer" className="text-[var(--primary)] hover:underline">Facebook</a>
+                  )}
+                  {business.instagramUrl && (
+                    <a href={business.instagramUrl} target="_blank" rel="noopener noreferrer" className="text-[var(--primary)] hover:underline">Instagram</a>
+                  )}
                 </dd>
               </div>
             </dl>

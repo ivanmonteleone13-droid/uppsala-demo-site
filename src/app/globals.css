@@ -1,31 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #1b4332;
-  --primary: #2d6a4f;
-  --secondary: #d4a574;
-  --accent: #f8f5f0;
-  --dark: #1b4332;
+  --background: #F8FDF9;
+  --foreground: #1B4332;
+  --primary: #2D6A4F;
+  --secondary: #D4A574;
+  --accent: #F0FFF4;
+  --dark: #1B4332;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-dm-sans);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --font-sans: var(--font-body);
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading), var(--font-body), serif;
 }
 
 :focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--secondary);
   outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  body { padding-bottom: 4.5rem; }
 }
