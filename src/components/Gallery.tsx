@@ -3,6 +3,98 @@
 import { useCallback, useEffect, useState } from "react";
 import { business } from "@/lib/business";
 
+type GalleryItem = (typeof business.gallery)[number];
+
+function hasBeforeAfter(item: GalleryItem): item is GalleryItem & { beforeImage: string; afterImage: string } {
+  return "beforeImage" in item && "afterImage" in item && !!item.beforeImage && !!item.afterImage;
+}
+
+function hasSingleImage(item: GalleryItem): item is GalleryItem & { image: string } {
+  return "image" in item && !!item.image;
+}
+
+function GalleryTile({ item }: { item: GalleryItem }) {
+  if (hasBeforeAfter(item)) {
+    return (
+      <div className="grid grid-cols-2">
+        <div className="relative aspect-square overflow-hidden">
+          <img src={item.beforeImage} alt={`${item.label} — före`} className="h-full w-full object-cover" loading="lazy" />
+          <span className="absolute bottom-2 left-2 rounded bg-black/50 px-2 py-0.5 text-xs font-medium uppercase tracking-wider text-white/90">
+            Före
+          </span>
+        </div>
+        <div className="relative aspect-square overflow-hidden">
+          <img src={item.afterImage} alt={`${item.label} — efter`} className="h-full w-full object-cover" loading="lazy" />
+          <span className="absolute bottom-2 left-2 rounded bg-black/50 px-2 py-0.5 text-xs font-medium uppercase tracking-wider text-white/90">
+            Efter
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  if (hasSingleImage(item)) {
+    return (
+      <div className="relative aspect-[4/3] overflow-hidden">
+        <img src={item.image} alt={item.label} className="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy" />
+      </div>
+    );
+  }
+
+  const before = "before" in item ? item.before : "from-[#1B4332] to-[#2D6A4F]";
+  const after = "after" in item ? item.after : "from-[#D4A574]/40 to-[#2D6A4F]";
+
+  return (
+    <div className="grid grid-cols-2">
+      <div className={`aspect-square bg-gradient-to-br ${before} flex items-center justify-center`} aria-hidden>
+        <span className="text-xs font-medium uppercase tracking-wider text-white/50">Före</span>
+      </div>
+      <div className={`aspect-square bg-gradient-to-br ${after} flex items-center justify-center`} aria-hidden>
+        <span className="text-xs font-medium uppercase tracking-wider text-white/80">Efter</span>
+      </div>
+    </div>
+  );
+}
+
+function GalleryLightbox({ item }: { item: GalleryItem }) {
+  if (hasBeforeAfter(item)) {
+    return (
+      <div className="grid grid-cols-2">
+        <div className="relative aspect-[3/4] overflow-hidden">
+          <img src={item.beforeImage} alt={`${item.label} — före`} className="h-full w-full object-cover" />
+          <span className="absolute bottom-4 left-4 rounded bg-black/50 px-3 py-1 text-sm font-semibold text-white/90">Före</span>
+        </div>
+        <div className="relative aspect-[3/4] overflow-hidden">
+          <img src={item.afterImage} alt={`${item.label} — efter`} className="h-full w-full object-cover" />
+          <span className="absolute bottom-4 left-4 rounded bg-black/50 px-3 py-1 text-sm font-semibold text-white/90">Efter</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (hasSingleImage(item)) {
+    return (
+      <div className="relative aspect-[4/3] max-h-[70vh] overflow-hidden">
+        <img src={item.image} alt={item.label} className="h-full w-full object-contain bg-black" />
+      </div>
+    );
+  }
+
+  const before = "before" in item ? item.before : "from-[#1B4332] to-[#2D6A4F]";
+  const after = "after" in item ? item.after : "from-[#D4A574]/40 to-[#2D6A4F]";
+
+  return (
+    <div className="grid grid-cols-2">
+      <div className={`aspect-[3/4] bg-gradient-to-br ${before} flex flex-col items-center justify-center`}>
+        <span className="text-lg font-semibold text-white/60">Före</span>
+      </div>
+      <div className={`aspect-[3/4] bg-gradient-to-br ${after} flex flex-col items-center justify-center`}>
+        <span className="text-lg font-semibold text-white/90">Efter</span>
+      </div>
+    </div>
+  );
+}
+
 export default function Gallery() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -28,11 +120,11 @@ export default function Gallery() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-wider text-[var(--secondary)]">
-            Resultat
+            Galleri
           </p>
-          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Före &amp; efter</h2>
+          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Från salongen</h2>
           <p className="mt-4 text-white/80">
-            Se transformationer från stolen — klicka på en bild för att förstora.
+            Riktiga bilder från Fondelius Tassar — klicka för att förstora.
           </p>
         </div>
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -43,24 +135,7 @@ export default function Gallery() {
               onClick={() => setActiveIndex(index)}
               className="group overflow-hidden rounded-2xl border border-white/10 text-left transition hover:border-[var(--secondary)]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--secondary)]"
             >
-              <div className="grid grid-cols-2">
-                <div
-                  className={`aspect-square bg-gradient-to-br ${item.before} flex items-center justify-center`}
-                  aria-hidden
-                >
-                  <span className="text-xs font-medium uppercase tracking-wider text-white/50">
-                    Före
-                  </span>
-                </div>
-                <div
-                  className={`aspect-square bg-gradient-to-br ${item.after} flex items-center justify-center`}
-                  aria-hidden
-                >
-                  <span className="text-xs font-medium uppercase tracking-wider text-white/80">
-                    Efter
-                  </span>
-                </div>
-              </div>
+              <GalleryTile item={item} />
               <p className="bg-white/5 px-4 py-3 text-sm font-medium group-hover:bg-white/10">
                 {item.label}
               </p>
@@ -91,14 +166,7 @@ export default function Gallery() {
             className="max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="grid grid-cols-2">
-              <div className={`aspect-[3/4] bg-gradient-to-br ${active.before} flex flex-col items-center justify-center`}>
-                <span className="text-lg font-semibold text-white/60">Före</span>
-              </div>
-              <div className={`aspect-[3/4] bg-gradient-to-br ${active.after} flex flex-col items-center justify-center`}>
-                <span className="text-lg font-semibold text-white/90">Efter</span>
-              </div>
-            </div>
+            <GalleryLightbox item={active} />
             <p className="bg-[var(--primary)] px-6 py-4 text-center text-lg font-semibold">
               {active.label}
             </p>

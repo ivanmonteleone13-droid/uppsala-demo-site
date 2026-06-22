@@ -1,5 +1,5 @@
 import Hero from "@/components/Hero";
-import BeforeAfter from "@/components/BeforeAfter";
+import Gallery from "@/components/Gallery";
 import ServicesSection from "@/components/ServicesSection";
 import Process from "@/components/Process";
 import ReviewsCarousel from "@/components/ReviewsCarousel";
@@ -11,7 +11,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <BeforeAfter />
+      <Gallery />
       <ServicesSection />
       <Process />
       <ReviewsCarousel />

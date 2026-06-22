@@ -7,7 +7,7 @@ export default function Testimonials() {
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold sm:text-4xl">Vad våra kunder säger</h2>
           <p className="mt-4 text-emerald-100/80">
-            Utdrag från offentliga kundrecensioner på Bokadirekt (parafraserade).
+            Ordagrant utdrag från verifierade kundomdömen på Bokadirekt.
           </p>
         </div>
 
@@ -28,7 +28,18 @@ export default function Testimonials() {
                 &ldquo;{review.text}&rdquo;
               </blockquote>
               <figcaption className="mt-4 text-xs text-emerald-100/60">
-                — {review.author} · {review.source}
+                — {review.author}
+                {"sourceUrl" in review && review.sourceUrl ? (
+                  <>
+                    {" · "}
+                    <a href={review.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-emerald-100">
+                      {review.source}
+                    </a>
+                  </>
+                ) : (
+                  <> · {review.source}</>
+                )}
+                {"date" in review && review.date ? ` · ${review.date}` : ""}
               </figcaption>
             </figure>
           ))}

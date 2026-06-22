@@ -2,9 +2,23 @@ import { business } from "@/lib/business";
 import TrustBadges from "@/components/TrustBadges";
 
 export default function Hero() {
+  const heroImage = "heroImage" in business ? business.heroImage : null;
+
   return (
     <section id="hem" className="relative overflow-hidden bg-[var(--dark)] text-white">
-      <div className="absolute inset-0 bg-gradient-to-b from-[var(--primary)]/80 to-[var(--dark)]" aria-hidden />
+      {heroImage ? (
+        <>
+          <img
+            src={heroImage}
+            alt={`${business.name} — hundtrim och hund-SPA i Uppsala`}
+            className="absolute inset-0 h-full w-full object-cover"
+            fetchPriority="high"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[var(--dark)]/70 via-[var(--primary)]/60 to-[var(--dark)]/90" aria-hidden />
+        </>
+      ) : (
+        <div className="absolute inset-0 bg-gradient-to-b from-[var(--primary)]/80 to-[var(--dark)]" aria-hidden />
+      )}
       <div className="relative mx-auto max-w-5xl px-4 py-24 text-center sm:px-6 sm:py-32">
         <span className="text-6xl" aria-hidden>🐾</span>
         <p className="mt-6 text-sm font-semibold uppercase tracking-[0.3em] text-[var(--secondary)]">
