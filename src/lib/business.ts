@@ -18,6 +18,7 @@ export const business = {
   facebookUrl: "https://www.facebook.com/fondeliustassartrim" as string | null,
   instagramUrl: "https://www.instagram.com/fondeliustassar" as string | null,
   websiteUrl: "https://fondeliustassar.se/hundspa/" as string | null,
+  logoImage: "/images/logo.jpg" as string | null,
   heroImage: "/images/hero.jpg",
   aboutImage: "/images/gallery-3.jpg",
   owner: "Maria Fondelius",
@@ -64,7 +65,7 @@ export const business = {
       icon: "✂️",
       description: "Bad, klippning med maskin och kloklipp för hundar upp till 6 kg.",
       duration: "Varierar",
-      priceFrom: null,
+      priceFrom: 900,
       note: "Kontakta oss för aktuella priser.",
     },
     {
@@ -73,7 +74,7 @@ export const business = {
       icon: "💇",
       description: "Bad, klippning med maskin och kloklipp för hundar 6–12 kg.",
       duration: "Varierar",
-      priceFrom: null,
+      priceFrom: 1100,
       note: "Kontakta oss för aktuella priser.",
     },
     {
@@ -82,7 +83,7 @@ export const business = {
       icon: "⭐",
       description: "Bad, klippning med maskin och kloklipp för hundar från 12 kg.",
       duration: "Varierar",
-      priceFrom: null,
+      priceFrom: 1400,
       note: "Kontakta oss för aktuella priser.",
     },
     {
